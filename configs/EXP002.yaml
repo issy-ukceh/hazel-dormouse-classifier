@@ -1,0 +1,22 @@
+model_version: EXP002
+run_name: reproduce_masters_baseline
+run_description: >
+  Increase batch size from 16 to 64 while keeping all other
+  training settings fixed. Steps and validation interval have
+  been adjusted to account for larger batch size (i.e. to run
+  for the same number of epochs). Tests whether a larger batch
+  gives more stable gradient estimates and improves convergence
+  and validation performance. 
+  
+tags:
+  - hyperparameter
+  - batch_size
+  - bs64
+
+steps: 6251  # Add 1 to ensure final model is validated - validation is only triggered when current step %% validation_interval == 0
+batch_size: 64
+num_workers: 16
+log_interval: 100
+validation_interval: 125  # Equivalent to 1 epoch given 8,000 training samples and batch size of 16
+save_interval: 5000
+random_seed: 0
