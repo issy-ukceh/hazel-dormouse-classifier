@@ -173,7 +173,7 @@ train_df.set_index(['file', 'start_time', 'end_time'], inplace=True)
 # upsample positive samples and downsample 'empty' clips to make them less overrepresented
 # The downsampling will also make model training faster
 balanced_train_df = resample(train_df, n_samples_per_class=1000, 
-                             n_samples_without_labels=5000,  #TODO: Check why this doesn't currently include any bat clips
+                             n_samples_without_labels=5000,
                              random_state=0)
 
 #===================================================================
@@ -219,10 +219,6 @@ my_preprocessor.remove_action("random_trim_audio")
 # Remove rescaling step
 # No documentation that I can find on this function
 my_preprocessor.remove_action("rescale")
-
-# Resample all audio to the same sample rate as the Calke Abbey AudioMoths (192kHz)
-#TODO: Check if still needed as there's now an option to specify this when initialising preprocessor
-#my_preprocessor.pipeline.load_audio.set(sample_rate=192000)
 
 # Set min and max frequency to include ultrasonic range (up to 60kHz)
 # Choosing not to exclude sub-ultrasonic frequencies. Want to include bird songs due to harmonics potentially causing confusion.
@@ -347,8 +343,8 @@ print("===================================")
 model.train(
     balanced_train_df,
     val_df,
-    steps=config["steps"],  # Temporarily running a small number of steps - 100*batch size of 16 won't even cover the whole training set
-    batch_size=config["batch_size"],  #TODO: Review batch size. Can too small a batch size cause poor training progress as each weights update is based on a small sample? Should be able to handle larger batches on Polar.
+    steps=config["steps"],
+    batch_size=config["batch_size"],
     log_interval=config["log_interval"],
     validation_interval=config["validation_interval"],
     num_workers=config["num_workers"],
