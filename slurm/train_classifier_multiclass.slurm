@@ -44,7 +44,7 @@ echo "Host: $(hostname)"
 echo "Started: $(date)"
 echo "Config: $CONFIG_FILE"
 
-python train_dormouse_classifier.py \
+python train_classifier_multiclass.py \
     --config "$CONFIG_FILE"
 
 echo "Finished: $(date)"
