@@ -9,6 +9,7 @@ run_description: >
   and validation performance. 
   
 tags:
+  - experiment
   - hyperparameter
   - batch_size
   - bs64
